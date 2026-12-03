@@ -3,7 +3,7 @@ name = "SigmaOS-mint-help-tips"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Help Tips for SigmaOS inspired by Linux Mint"
+description = "Help Tips for SigmaOS SigmaOS-native component"
 upstream = []
 
 [contract]

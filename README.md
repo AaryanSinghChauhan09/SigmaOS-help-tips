@@ -1,6 +1,6 @@
 # SigmaOS-mint-help-tips
 
-Help Tips for SigmaOS inspired by Linux Mint
+Help Tips for SigmaOS SigmaOS-native component
 
 - **Category:** Utilities
 - **Engine:** help_tips
