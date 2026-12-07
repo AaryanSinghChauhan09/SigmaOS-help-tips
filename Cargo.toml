@@ -1,10 +1,10 @@
 [package]
-name = "SigmaOS-mint-help-tips"
+name = "SigmaOS-help-tips"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS mint-help-tips component"
+description = "SigmaOS help-tips component"
 
 [lib]
-name = "mint_help_tips"
+name = "help_tips"
 path = "src/lib.rs"

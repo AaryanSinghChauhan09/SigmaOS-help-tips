@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-mint-help-tips: mint help tips component model.
+//! SigmaOS-help-tips: help-tips component model.
 //!
 //! Real implementation: tipss, events, validation, deterministic storage.
 //! Replaces the placeholder stub.
@@ -24,7 +24,7 @@ pub struct Event {
 }
 
 #[derive(Debug)]
-pub enum MintHelpTipsError {
+pub enum HelpTipsError {
     EmptyTipsName,
     DuplicateTips(String),
     EmptyEventSubject,
@@ -32,7 +32,7 @@ pub enum MintHelpTipsError {
     CorruptLine(usize),
 }
 
-impl fmt::Display for MintHelpTipsError {
+impl fmt::Display for HelpTipsError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::EmptyTipsName => write!(f, "tips name must not be empty"),
@@ -44,15 +44,15 @@ impl fmt::Display for MintHelpTipsError {
     }
 }
 
-impl std::error::Error for MintHelpTipsError {}
+impl std::error::Error for HelpTipsError {}
 
-pub struct MintHelpTips {
+pub struct HelpTipsStore {
     pub name: String,
     tipss: BTreeMap<String, Tips>,
     events: BTreeMap<String, Event>,
 }
 
-impl MintHelpTips {
+impl HelpTipsStore {
     pub fn new(name: impl Into<String>) -> Self {
         Self {
             name: name.into(),
@@ -61,13 +61,13 @@ impl MintHelpTips {
         }
     }
 
-    pub fn add_tips(&mut self, item: Tips) -> Result<(), MintHelpTipsError> {
+    pub fn add_tips(&mut self, item: Tips) -> Result<(), HelpTipsError> {
         if item.name.trim().is_empty() {
-            return Err(MintHelpTipsError::EmptyTipsName);
+            return Err(HelpTipsError::EmptyTipsName);
         }
         let id = item.id.clone();
         if self.tipss.contains_key(&id) {
-            return Err(MintHelpTipsError::DuplicateTips(id.clone()));
+            return Err(HelpTipsError::DuplicateTips(id.clone()));
         }
         self.tipss.insert(id, item);
         Ok(())
@@ -81,9 +81,9 @@ impl MintHelpTips {
         self.tipss.get(id)
     }
 
-    pub fn add_event(&mut self, event: Event) -> Result<(), MintHelpTipsError> {
+    pub fn add_event(&mut self, event: Event) -> Result<(), HelpTipsError> {
         if event.subject.trim().is_empty() {
-            return Err(MintHelpTipsError::EmptyEventSubject);
+            return Err(HelpTipsError::EmptyEventSubject);
         }
         self.events.insert(event.id.clone(), event);
         Ok(())
@@ -137,15 +137,15 @@ impl MintHelpTips {
 
     /// Load items and events previously written by `save_to`.
     /// Missing files yield an empty store; malformed lines are rejected.
-    pub fn load_from(path: &std::path::Path) -> Result<Self, MintHelpTipsError> {
+    pub fn load_from(path: &std::path::Path) -> Result<Self, HelpTipsError> {
         let mut store = Self::new("default");
         let text = match std::fs::read_to_string(path) {
             Ok(t) => t,
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(store),
-            Err(e) => return Err(MintHelpTipsError::Io(e)),
+            Err(e) => return Err(HelpTipsError::Io(e)),
         };
         for (lineno, line) in text.lines().enumerate() {
-            let bad = || MintHelpTipsError::CorruptLine(lineno + 1);
+            let bad = || HelpTipsError::CorruptLine(lineno + 1);
             let fields: Vec<&str> = line.split('\t').collect();
             match fields.as_slice() {
                 ["M", id, name, kind, detail] => {
@@ -191,15 +191,15 @@ mod tests {
 
     #[test]
     fn test_create() {
-        let m = MintHelpTips::new("MintHelpTips");
-        assert_eq!(m.name, "MintHelpTips");
+        let m = HelpTipsStore::new("HelpTipsStore");
+        assert_eq!(m.name, "HelpTipsStore");
         assert_eq!(m.tips_count(), 0);
         assert_eq!(m.event_count(), 0);
     }
 
     #[test]
     fn test_add_tips() {
-        let mut m = MintHelpTips::new("MintHelpTips");
+        let mut m = HelpTipsStore::new("HelpTipsStore");
         m.add_tips(sample_tips("a1", "Alpha")).unwrap();
         assert_eq!(m.tips_count(), 1);
         assert!(m.get_tips("a1").is_some());
@@ -207,20 +207,20 @@ mod tests {
 
     #[test]
     fn test_empty_name_rejected() {
-        let mut m = MintHelpTips::new("MintHelpTips");
+        let mut m = HelpTipsStore::new("HelpTipsStore");
         assert!(m.add_tips(sample_tips("x", "   ")).is_err());
     }
 
     #[test]
     fn test_duplicate_rejected() {
-        let mut m = MintHelpTips::new("MintHelpTips");
+        let mut m = HelpTipsStore::new("HelpTipsStore");
         m.add_tips(sample_tips("x", "One")).unwrap();
         assert!(m.add_tips(sample_tips("x", "Two")).is_err());
     }
 
     #[test]
     fn test_event_validation() {
-        let mut m = MintHelpTips::new("MintHelpTips");
+        let mut m = HelpTipsStore::new("HelpTipsStore");
         let bad = Event {
             id: "e1".into(),
             subject: "".into(),
