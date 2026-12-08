@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 use help_tips::*;
 use std::path::Path;
 

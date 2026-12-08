@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-help-tips — onboarding tips/tours inventory.
 //!
 //! Detects welcome screens, tips daemons, and guided tours
