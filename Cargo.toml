@@ -8,3 +8,7 @@ description = "SigmaOS help-tips component"
 [lib]
 name = "help_tips"
 path = "src/lib.rs"
+
+[[bin]]
+name = "SigmaOS-help-tips"
+path = "src/main.rs"
