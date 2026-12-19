@@ -1,6 +1,6 @@
 ---
 name: sigmaos-help-tips-maintenance
-description: Maintain SigmaOS-help-tips (system): Help Tips for SigmaOS
+description: "Maintain SigmaOS-help-tips (system): Help Tips for SigmaOS"
 ---
 
 # SigmaOS-help-tips Maintenance & Parity Skill
