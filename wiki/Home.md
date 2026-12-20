@@ -1,6 +1,6 @@
 # SigmaOS-help-tips
 
-Help Tips for SigmaOS SigmaOS-native component
+Help Tips for SigmaOS.
 
 ## Overview
 
