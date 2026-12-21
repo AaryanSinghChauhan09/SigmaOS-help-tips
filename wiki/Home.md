@@ -4,7 +4,7 @@ Help Tips for SigmaOS.
 
 ## Overview
 
-`SigmaOS-help-tips` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-help-tips` — Help Tips for SigmaOS. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
