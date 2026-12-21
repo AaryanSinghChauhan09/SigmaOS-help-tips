@@ -7,7 +7,7 @@ description = "Help Tips for SigmaOS"
 upstream = []
 
 [contract]
-provides = ["component"]
+provides = ["SigmaOS-help-tips", "sigmaos-help-tips"]
 depends_on = ["SigmaOS-system"]
 
 [maturity]
