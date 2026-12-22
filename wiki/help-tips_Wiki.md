@@ -6,7 +6,7 @@ Help Tips for SigmaOS
 
 SigmaOS-help-tips is a SigmaOS component. **Language:** rust · **Tier:** 2 · **Stability:** beta
 
-**Provides:** `component`
+**Provides:** `SigmaOS-help-tips`, `sigmaos-help-tips`
 
 **Depends on:** `SigmaOS-system`
 
